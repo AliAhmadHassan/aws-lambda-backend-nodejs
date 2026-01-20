@@ -1,0 +1,64 @@
+{
+  "vpc-provider:account=240602921219:filter.vpc-id=vpc-08b5cb6f:region=sa-east-1:returnAsymmetricSubnets=true": {
+    "vpcId": "vpc-08b5cb6f",
+    "vpcCidrBlock": "172.31.0.0/16",
+    "ownerAccountId": "240602921219",
+    "availabilityZones": [],
+    "subnetGroups": [
+      {
+        "name": "Isolated",
+        "type": "Isolated",
+        "subnets": [
+          {
+            "subnetId": "subnet-0d3d60e0906f7da4a",
+            "cidr": "172.31.65.0/25",
+            "availabilityZone": "sa-east-1a",
+            "routeTableId": "rtb-0fe1d2a2df0a606f7"
+          },
+          {
+            "subnetId": "subnet-013342f73922fa32e",
+            "cidr": "172.31.64.128/25",
+            "availabilityZone": "sa-east-1b",
+            "routeTableId": "rtb-0fe1d2a2df0a606f7"
+          },
+          {
+            "subnetId": "subnet-09c221a0119f6c2d6",
+            "cidr": "172.31.64.0/25",
+            "availabilityZone": "sa-east-1c",
+            "routeTableId": "rtb-0fe1d2a2df0a606f7"
+          }
+        ]
+      },
+      {
+        "name": "Public",
+        "type": "Public",
+        "subnets": [
+          {
+            "subnetId": "subnet-0ad5bdbf58dca4a84",
+            "cidr": "172.31.48.0/20",
+            "availabilityZone": "sa-east-1a",
+            "routeTableId": "rtb-04de9363"
+          },
+          {
+            "subnetId": "subnet-53e00b35",
+            "cidr": "172.31.0.0/20",
+            "availabilityZone": "sa-east-1a",
+            "routeTableId": "rtb-04de9363"
+          },
+          {
+            "subnetId": "subnet-15c93e5c",
+            "cidr": "172.31.32.0/20",
+            "availabilityZone": "sa-east-1b",
+            "routeTableId": "rtb-04de9363"
+          },
+          {
+            "subnetId": "subnet-925dabc9",
+            "cidr": "172.31.16.0/20",
+            "availabilityZone": "sa-east-1c",
+            "routeTableId": "rtb-04de9363"
+          }
+        ]
+      }
+    ]
+  }
+}

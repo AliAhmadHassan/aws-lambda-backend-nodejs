@@ -1,0 +1,385 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Login {
+  id                          String                        @id @default(uuid())
+  userName                    String                      
+  password                    String                      
+  createdAt                   DateTime                      @default(now())
+  updatedAt                   DateTime?                     @updatedAt
+
+  lotes                       Lote[]
+}
+
+model Lote {
+  id                          String                        @id @default(uuid())
+  clientId                    String
+  loginId                     String
+  typeOfRPA                   Int                           @default(0)
+  createdAt                   DateTime                      @default(now())
+  updatedAt                   DateTime?                     @updatedAt
+
+  login                       Login                         @relation(fields: [loginId], references: [id])
+  
+  donationsData               DonationData[]
+  expensesData                ExpenseData[]
+  originationgs               Originating[]
+  qualificationFlows          QualificationFlow[]
+  registerUsers               RegisterUser[]
+  sourceResources             SourceResource[]
+  usersEnable                 UserEnable[]
+  
+}
+
+model Address {
+  id                          String                        @id @default(uuid())
+  typeOfAddress               Int                     
+  street                      String                      
+  addressNumber               Int                     
+  complement                  String?                      
+  state                       String                      
+  county                      String                      
+  zipcode                     Int                     
+  createdAt                   DateTime                      @default(now())
+  updatedAt                   DateTime?                     @updatedAt
+
+  presidents                  President[]
+  usersEnable                 UserEnable[]
+}
+
+model Phone {
+  id                          String                        @id @default(uuid())
+  typeOfPhone                 Int                     
+  dDI                         Int                     
+  dDD                         Int                     
+  phoneNumber                 Int                     
+  createdAt                   DateTime                      @default(now())
+  updatedAt                   DateTime?                     @updatedAt
+
+  presidents                  President[]
+  usersEnable                 UserEnable[]
+}
+
+model President {
+  id                          String                        @id @default(uuid())
+  dOB                         DateTime?                      
+  addressId                   String?                      
+  phoneId                     String?                      
+  createdAt                   DateTime                      @default(now())
+  updatedAt                   DateTime?                     @updatedAt
+
+  address                     Address?                      @relation(fields: [addressId], references: [id])
+  phone                       Phone?                        @relation(fields: [phoneId], references: [id])
+  
+
+  donationsData               DonationData[]
+  expensesData                ExpenseData[]
+  qualificationFlows          QualificationFlow[]
+  usersEnable                 UserEnable[]
+  registerUsers               RegisterUser[]
+}
+
+model Party {
+  id                          String                        @id @default(uuid())
+  ssn                         Int                     
+  name                        String                      
+  number                      Int                     
+  sphere                      String                      
+  state                       String                      
+  district                    String                      
+  createdAt                   DateTime                      @default(now())
+  updatedAt                   DateTime?                     @updatedAt
+
+  qualificationFlows          QualificationFlow[]
+  usersEnable                 UserEnable[]
+  registerUsers               RegisterUser[]
+}
+
+model BankData {
+  id                            String                      @id @default(uuid())
+  bankAccount                   String?
+  bankStatementDocumentNumber   String?
+  bank                          String?
+  agency                        Int
+  agencyDigit                   Int
+  currentAccount                Int
+  currentAccountDigit           Int
+  createdAt                     DateTime                    @default(now())
+  updatedAt                     DateTime                    @updatedAt
+
+  costs                         Cost[]
+  paymentsRegister              PaymentRegister[]
+  sourceResources               SourceResource[]
+}
+
+model Cost {
+  id                            String                      @id @default(uuid())
+  bankId                        String                    
+  accountType                   String                    
+  createdAt                     DateTime                    @default(now())
+  updatedAt                     DateTime                    @updatedAt
+
+  bank                          BankData                    @relation(fields: [bankId], references: [id])
+
+  donationsData               DonationData[]
+  expensesData                ExpenseData[]
+}
+
+model ProviderData {
+  id                            String                      @id @default(uuid())
+  typeOfProvider                Int                   
+  sSN                           Int                   
+  personName                    String                    
+  createdAt                     DateTime                    @default(now())
+  updatedAt                     DateTime                    @updatedAt
+
+  donationsData               DonationData[]
+  expensesData                ExpenseData[]
+}
+
+model DocumentData {
+  id                            String                      @id @default(uuid())
+  typeOfDocument                Int                   
+  description                   String                    
+  documentNumber                String                    
+  dateOfEmission                DateTime?                    
+  totalDocumentAmount           Float                   
+  aIDFNumber                    String                    
+  year                          Int                   
+  createdAt                     DateTime                    @default(now())
+  updatedAt                     DateTime                    @updatedAt
+
+  donationsData               DonationData[]
+  expensesData                ExpenseData[]
+}
+
+model ExpenseClassification {
+  id                            String                      @id @default(uuid())
+  expenseDescription            String
+  sPCAExpenseDescription        String
+  expenseValue                  Float
+  createdAt                     DateTime                    @default(now())
+  updatedAt                     DateTime                    @updatedAt
+
+  donationsData               DonationData[]
+  expensesData                ExpenseData[]
+  expenseDetails              ExpenseDetail[]
+}
+
+model ExpenseDetail {
+  id                            String                      @id @default(uuid())
+  shortDescription              String                     
+  beneficiarysName              String                     
+  positionPoliticalParty        String                     
+  vehicleLicensePlate           String                     
+  quantity                      Int                    
+  itemValue                     Float                    
+  finality                      String                     
+  fillBeneficiary               Boolean                    
+  fillFinality                  Boolean                    
+  fillQuantity                  Boolean                    
+  expenseClassificationId       String                     
+  createdAt                     DateTime                    @default(now())
+  updatedAt                     DateTime                    @updatedAt
+
+  expenseClassification         ExpenseClassification       @relation(fields: [expenseClassificationId], references: [id])
+} 
+
+model PaymentRegister { 
+  id                            String                      @id @default(uuid())
+  paymentDate                   DateTime
+  originOfResource              Int
+  natureOfResource              Int
+  typeOfPayment                 Int
+  typeOfTransfer                Int
+  paymentDocumentNumber         String
+  amountOfPaymentDocument       Float
+  discount                      Float
+  fees                          Float
+  penalty                       Float
+  launchNumber                  String
+  bankDataId                    String
+  createdAt                     DateTime                    @default(now())
+  updatedAt                     DateTime                    @updatedAt
+
+  bankData                      BankData                    @relation(fields: [bankDataId], references: [id])
+
+  expenseDonationPaymentRegisters ExpenseDonationPaymentRegister[]
+} 
+
+model QualificationFlow { 
+  id                            String                      @id @default(uuid())
+  loteId                        String
+  partyId                       String
+  exercise                      Int
+  periodOfAccountabilityFrom    DateTime?
+  periodOfAccountabilityTo      DateTime?
+  qualificationType             String
+  presidentId                   String
+  activateKey                   String?
+  createdAt                     DateTime                    @default(now())
+  updatedAt                     DateTime                    @updatedAt
+
+  lote                          Lote                        @relation(fields: [loteId], references: [id])
+  party                         Party                       @relation(fields: [partyId], references: [id])
+  president                     President                   @relation(fields: [presidentId], references: [id])
+}
+
+model RegisterUser {
+  id                            String                      @id @default(uuid())
+  loteId                        String                    
+  year                          Int                   
+  accountabilityPeriodFrom      String                    
+  accountabilityPeriodTo        String                    
+  email                         String                    
+  password                      String                    
+  partyId                       String                    
+  presidentId                   String                    
+  createdAt                     DateTime                    @default(now())
+  updatedAt                     DateTime                    @updatedAt
+
+  lote      Lote      @relation(fields: [loteId], references: [id])
+  party     Party     @relation(fields: [partyId], references: [id])
+  president President @relation(fields: [presidentId], references: [id])
+}
+
+model SourceResource {
+  id                            String                      @id @default(uuid())
+  loteId                        String                      
+  releaseType                   Int                     
+  entryDate                     DateTime                      
+  value                         Float                     
+  originOfResource              Int                     
+  natureOfResource              Int                     
+  typeOfSourceResource          Int                     
+  ssnOrEin                      Int                     
+  name                          String                      
+  revenueClassification         String                      
+  voterRegistrationCard         String                      
+  donationReceiptNo             String                      
+  typeOfResource                String                      
+  type                          String                      
+  bankDataId                    String                      
+  exercise                      Int                     
+  accountProvider               String                      
+  createdAt                     DateTime                    @default(now())
+  updatedAt                     DateTime                    @updatedAt
+
+  lote                          Lote                        @relation(fields: [loteId], references: [id])
+  bankData                      BankData                    @relation(fields: [bankDataId], references: [id])
+} 
+
+model ExpenseData { 
+  id                            String                      @id @default(uuid())
+  loteId                        String  
+  externalId                    Int 
+  presidentId                   String  
+  accountant                    String  
+  accountantYear                Int 
+  receipt                       String  
+  documentDataId                String  
+  expenseCostId                 String  
+  providerDataId                String  
+  expenseClassificationId       String  
+  createdAt                     DateTime                    @default(now())
+  updatedAt                     DateTime                    @updatedAt
+
+  lote                          Lote                        @relation(fields: [loteId], references: [id])
+  president                     President                   @relation(fields: [presidentId], references: [id])
+  documentData                  DocumentData                @relation(fields: [documentDataId], references: [id])
+  cost                          Cost                        @relation(fields: [expenseCostId], references: [id])
+  providerData                  ProviderData                @relation(fields: [providerDataId], references: [id])
+  expenseClassification         ExpenseClassification       @relation(fields: [expenseClassificationId], references: [id])
+
+  expenseDonationPaymentRegisters ExpenseDonationPaymentRegister[]
+}
+
+model DonationData {
+  id          String   @id @default(uuid())
+  loteId                        String      
+  externalId                    Int     
+  presidentId                   String      
+  accountant                    String      
+  accountantYear                Int     
+  receipt                       String      
+  documentDataId                String      
+  donationCostId                String      
+  providerDataId                String      
+  expenseClassificationId       String      
+  createdAt                     DateTime                    @default(now())
+  updatedAt                     DateTime                    @updatedAt
+
+  lote                          Lote                        @relation(fields: [loteId], references: [id])
+  president                     President                   @relation(fields: [presidentId], references: [id])
+  documentData                  DocumentData                @relation(fields: [documentDataId], references: [id])
+  cost                          Cost                        @relation(fields: [donationCostId], references: [id])
+  providerData                  ProviderData                @relation(fields: [providerDataId], references: [id])
+  expenseClassification         ExpenseClassification       @relation(fields: [expenseClassificationId], references: [id])
+
+  expenseDonationPaymentRegisters ExpenseDonationPaymentRegister[]
+}
+
+model ExpenseDonationPaymentRegister {
+  expenseDataId                 String
+  donationDataId                String
+  paymentRegisterId             String
+  createdAt                     DateTime                    @default(now())
+  updatedAt                     DateTime                    @updatedAt
+
+  @@id([expenseDataId, donationDataId, paymentRegisterId])
+  expenseData                   ExpenseData                 @relation(fields: [expenseDataId], references: [id])
+  donationData                  DonationData                @relation(fields: [donationDataId], references: [id])
+  paymentRegister               PaymentRegister             @relation(fields: [paymentRegisterId], references: [id])
+}
+
+model Originating {
+  id                            String                      @id @default(uuid())
+  loteId                        String                  
+  transaction                   String                  
+  name                          String                  
+  sSN                           Int                 
+  forward                       Int                 
+  receipt                       String                  
+  value                         Float                 
+  invoice                       String                  
+  createdAt                     DateTime                    @default(now())
+  updatedAt                     DateTime                    @updatedAt
+
+  lote                          Lote                        @relation(fields: [loteId], references: [id])
+} 
+
+model UserEnable {  
+  id                            String                      @id @default(uuid())
+  loteId                        String                      
+  exercise                      Int                     
+  presidentId                   String                      
+  partyId                       String                      
+  sSN                           Int                     
+  voterId                       Int                     
+  name                          String                      
+  profile                       String                      
+  activateKey                   String                      
+  oldPassword                   String                      
+  newPassword                   String                      
+  email                         String                      
+  alternativeEmail              String                      
+  dOB                           DateTime                      
+  addressId                     String                      
+  phoneId                       String                      
+  pDFPath                       String                      
+  createdAt                     DateTime                    @default(now())
+  updatedAt                     DateTime                    @updatedAt
+
+  lote                          Lote                        @relation(fields: [loteId], references: [id])
+  address                       Address                     @relation(fields: [addressId], references: [id])
+  phone                         Phone                       @relation(fields: [phoneId], references: [id])
+  party                         Party                       @relation(fields: [partyId], references: [id])
+  president                     President                   @relation(fields: [presidentId], references: [id])
+}

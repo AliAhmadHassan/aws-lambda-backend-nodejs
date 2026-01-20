@@ -1,0 +1,18 @@
+{
+  "name": "@ext/api-get-script",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@ext/core": "workspace:*",
+    "@ext/script-engine": "workspace:*"
+  },
+  "scripts": {
+    "build": "echo \"built by cdk bundling\"",
+    "lint": "echo \"(add eslint later)\"",
+    "test": "echo \"(add tests later)\""
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.159"
+  }
+}

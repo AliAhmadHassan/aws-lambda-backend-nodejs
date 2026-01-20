@@ -1,0 +1,19 @@
+{
+  "name": "@ext/api-admin",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@ext/application": "workspace:*",
+    "@ext/domain": "workspace:*",
+    "@ext/infra-postgres": "workspace:*",
+    "hono": "^4.11.1",
+    "zod": "^3.25.76"
+  },
+  "scripts": {
+    "build": "echo \"built by cdk bundling\""
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.159"
+  }
+}

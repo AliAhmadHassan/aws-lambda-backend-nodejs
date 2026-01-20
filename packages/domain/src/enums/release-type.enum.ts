@@ -1,0 +1,3 @@
+export enum ReleaseType{
+    Revenue
+}
